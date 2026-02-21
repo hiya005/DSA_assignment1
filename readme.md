@@ -1,179 +1,135 @@
 # Recursion Algorithms Project
 
-This project demonstrates the implementation of important recursive algorithms and their time and space complexity analysis.
+## Project Overview
 
-The following problems are covered:
+This project explores the concept of **recursion** in problem solving.  
+Recursion is a technique where a function calls itself to solve smaller instances of a problem.
 
-1. Recursive Factorial (Simple and Using Stored Values)
-2. Recursive Fibonacci (Simple and Using Stored Values)
-3. Tower of Hanoi (with trace for N = 3)
-4. Recursive Binary Search
+The goal of this project is to:
 
----
+- Understand how recursion works
+- Compare simple recursive solutions with optimized versions
+- Analyze time and space complexity
+- Study how recursion behaves in different types of problems
 
-# 1️⃣ Recursive Factorial
-
-## Simple Recursive Version
-
-The function calls itself until it reaches the base case (n ≤ 1).
-
-### Time Complexity: O(n)
-
-- One recursive call is made for each value from n down to 1.
-- Total calls = n.
-- Each call performs one multiplication.
-
-➡ Time Complexity = O(n)
-
-### Space Complexity: O(n)
-
-- Maximum recursion depth = n.
-- Each call stays in the stack until the base case.
-
-➡ Space Complexity = O(n)
+The project includes four classical recursive problems:
+1. Factorial
+2. Fibonacci
+3. Tower of Hanoi
+4. Binary Search
 
 ---
 
-## Factorial Using Stored Values (Memoization)
+## 1. Recursive Factorial
 
-This version stores previously calculated values to avoid recomputation.
+Factorial is a simple example of linear recursion.
 
-### Time Complexity: O(n)
+It follows the rule:
 
-- Each factorial value is computed only once.
-- Stored results are reused when needed.
+n! = n × (n-1)!
 
-➡ Time Complexity = O(n)
+The recursive solution reduces the problem size by 1 each time until it reaches the base case (0 or 1).
 
-### Space Complexity: O(n)
+This demonstrates:
+- Linear recursion
+- Single recursive call per function
+- Basic stack behavior
 
-- Recursion depth = n.
-- Storage list size = n + 1.
-
-➡ Space Complexity = O(n)
+Time Complexity: O(n)  
+Space Complexity: O(n)  
 
 ---
 
-# 2️⃣ Recursive Fibonacci
+## 2. Recursive Fibonacci
 
-## Simple Recursive Version
-
-Each term is calculated using:
+The Fibonacci sequence follows:
 
 F(n) = F(n-1) + F(n-2)
 
-### Time Complexity: O(2^n)
+Two versions were implemented:
 
-- Each call makes two recursive calls.
+### Simple Recursive Version
+This version directly follows the mathematical definition.
+
+However, it is inefficient because:
+- Each call makes two new recursive calls.
 - Many values are recalculated multiple times.
-- The recursion tree grows exponentially.
+- The number of calls grows exponentially.
 
-This makes the simple Fibonacci inefficient for large n.
+Time Complexity: O(2^n)  
+Space Complexity: O(n)
 
-➡ Time Complexity = O(2^n)
+### Optimized Version (Using Stored Values)
+In this version, previously calculated values are stored and reused.
 
-### Space Complexity: O(n)
+This avoids repeated computation and improves performance significantly.
 
-- Maximum recursion depth = n.
+Time Complexity: O(n)  
+Space Complexity: O(n)
 
-➡ Space Complexity = O(n)
-
----
-
-## Fibonacci Using Stored Values (Memoization)
-
-Previously calculated values are stored and reused.
-
-### Time Complexity: O(n)
-
-- Each Fibonacci term is calculated only once.
-- After storing, it is directly returned without recalculating.
-
-➡ Time Complexity = O(n)
-
-### Space Complexity: O(n)
-
-- Recursion depth = n.
-- Storage list size = n + 1.
-
-➡ Space Complexity = O(n)
+This comparison clearly shows why naive Fibonacci recursion is inefficient.
 
 ---
 
-# 3️⃣ Tower of Hanoi
+## 3. Tower of Hanoi
 
-The recursive solution follows the rule:
+Tower of Hanoi is a classic recursive problem that involves moving disks between rods following specific rules.
 
-T(n) = 2T(n-1) + 1
+The recursive strategy:
+1. Move n-1 disks to helper rod.
+2. Move the largest disk.
+3. Move n-1 disks to destination rod.
 
-## Trace for N = 3
+This problem demonstrates:
+- Divide and conquer strategy
+- Recursive problem breakdown
+- Exponential growth in recursive calls
 
-Move disk 1 from A to C  
-Move disk 2 from A to B  
-Move disk 1 from C to B  
-Move disk 3 from A to C  
-Move disk 1 from B to A  
-Move disk 2 from B to C  
-Move disk 1 from A to C  
+Time Complexity: O(2^n)  
+Space Complexity: O(n)
 
-Total moves = 7
-
-This matches the formula:
-
-2^n - 1  
-2^3 - 1 = 7
+A trace was shown for N = 3 to understand the movement sequence.
 
 ---
 
-### Time Complexity: O(2^n)
+## 4. Recursive Binary Search
 
-- Each call makes two recursive calls.
-- Total number of moves follows 2^n - 1.
-- Growth is exponential.
+Binary search is a divide-and-conquer algorithm used on sorted arrays.
 
-➡ Time Complexity = O(2^n)
+Instead of checking every element, the array is divided into half in each recursive call.
 
-### Space Complexity: O(n)
+This demonstrates:
+- Efficient recursion
+- Halving search space
+- Logarithmic complexity
 
-- Maximum recursion depth equals number of disks (n).
-
-➡ Space Complexity = O(n)
-
----
-
-# 4️⃣ Recursive Binary Search
-
-Binary search works on sorted arrays and divides the search space into half each time.
-
-Recurrence relation:
-
+Recurrence Relation:
 T(n) = T(n/2) + 1
 
----
-
-### Time Complexity: O(log n)
-
-- After each step, the array size becomes half.
-- The number of times n can be divided by 2 until it becomes 1 is log₂(n).
-
-➡ Time Complexity = O(log n)
-
-### Space Complexity: O(log n)
-
-- Recursion depth equals number of halvings.
-- Maximum stack depth = log₂(n).
-
-➡ Space Complexity = O(log n)
+Time Complexity: O(log n)  
+Space Complexity: O(log n)
 
 ---
 
-# Conclusion
+## Key Learning Outcomes
 
-This project demonstrates:
+Through this project, we understand:
 
-- Linear recursion (Factorial)
-- Exponential recursion (Naive Fibonacci, Tower of Hanoi)
-- Optimized recursion using storage (Memoization)
-- Divide and Conquer approach (Binary Search)
+- Difference between linear, exponential, and logarithmic recursion
+- Why some recursive algorithms are inefficient
+- How memoization improves performance
+- How recursion affects memory usage (call stack)
+- How recurrence relations determine time complexity
 
-It also compares efficiency between naive recursion and optimized recursive solutions.
+---
+
+## Conclusion
+
+This project highlights the importance of analyzing recursion carefully.
+
+While recursion provides elegant solutions, its efficiency depends on:
+- Number of recursive calls
+- Repeated computations
+- Depth of recursion
+
+Optimized recursive techniques such as memoization and divide-and-conquer significantly improve performance.
